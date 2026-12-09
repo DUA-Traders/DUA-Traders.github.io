@@ -4,7 +4,7 @@ Official website and digital wholesale catalog for **DUA Traders** (Bulk Orders 
 
 🌐 **Live Website**: [https://DUA-Traders.github.io/](https://DUA-Traders.github.io/)
 
-### Product Catalog (13 Items)
+### Product Catalog (25 Items)
 1. Delish BBQ Sauce 4L (Commercial Jug)
 2. Delish Chilli Garlic Sauce 4L (Commercial Jug)
 3. Delish Classic Mayonnaise 4L (Commercial Jug)
@@ -18,6 +18,18 @@ Official website and digital wholesale catalog for **DUA Traders** (Bulk Orders 
 11. Pure Traditional Desi Ghee
 12. Farm White Eggs (30-Egg Kraft Carton)
 13. Delish Vinegar 4L Bottle
+14. Delish Tomato Ketchup Sachet (Single-Serve Bulk Sachet)
+15. Delish Chilli Garlic Sauce Sachet (Single-Serve Bulk Sachet)
+16. Allana Shredded Mozzarella Cheese 2kg Pouch
+17. Allana Yellow Cheddar Cheese 2kg Commercial Block
+18. Eatco Pitted Black Olives 2840g Tin
+19. Eatco Sweet Corn Tin (2500g / 380g)
+20. Eatco Double Concentrated Tomato Paste 800g Tin
+21. Eatco Mushroom (Pieces & Stems) 2840g Tin
+22. Eatco Green Pepper Sliced Jalapeno 400g Tin
+23. Eatco Diced Mozzarella Cheese 1kg Frozen Pouch
+24. Eatco Pizza Cheese 1kg Frozen Pouch
+25. Achha Verona Shredded Pizza Cheese 2kg Pouch
 
 ### Direct Inquiries & Ordering
 * **Phone**: [0306 0824762](tel:03060824762)
