@@ -62,6 +62,7 @@
         renderProducts();
         updateCartUI();
         bindGlobalEvents();
+        initBackgroundMusic();
         fetchCurrentLocation(false);
     }
 
@@ -907,6 +908,114 @@
         }
     }
 
+    // Background Music Controller (autoplay with graceful browser-policy fallback)
+    function updateMusicUI(isPlaying, needsInteraction) {
+        const btn = document.getElementById('bg-music-toggle');
+        const icon = document.getElementById('bg-music-icon');
+        const label = document.getElementById('bg-music-label');
+        if (!btn || !icon || !label) return;
+
+        if (isPlaying) {
+            icon.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+            label.textContent = 'Music On';
+            btn.setAttribute('aria-pressed', 'true');
+        } else if (needsInteraction) {
+            icon.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+            label.textContent = 'Tap for Music';
+            btn.setAttribute('aria-pressed', 'false');
+        } else {
+            icon.className = 'w-2.5 h-2.5 rounded-full bg-stone-400';
+            label.textContent = 'Music Off';
+            btn.setAttribute('aria-pressed', 'false');
+        }
+    }
+
+    function initBackgroundMusic() {
+        const audio = document.getElementById('bg-music');
+        if (!audio) return;
+
+        audio.volume = 0.35;
+        audio.loop = true;
+
+        let userPaused = false;
+        try {
+            userPaused = sessionStorage.getItem('dua_bg_music_paused') === '1';
+        } catch (e) { /* ignore */ }
+
+        if (userPaused) {
+            updateMusicUI(false, false);
+            return;
+        }
+
+        function unlockOnFirstInteraction(e) {
+            if (e && e.target && e.target.closest && e.target.closest('#bg-music-toggle')) {
+                return;
+            }
+            let manuallyPaused = false;
+            try {
+                manuallyPaused = sessionStorage.getItem('dua_bg_music_paused') === '1';
+            } catch (e) { /* ignore */ }
+            if (manuallyPaused || !audio.paused) {
+                removeUnlockListeners();
+                return;
+            }
+            const p = audio.play();
+            if (p && typeof p.then === 'function') {
+                p.then(function () {
+                    updateMusicUI(true, false);
+                    removeUnlockListeners();
+                }).catch(function () {
+                    updateMusicUI(false, true);
+                });
+            }
+        }
+
+        function removeUnlockListeners() {
+            document.removeEventListener('click', unlockOnFirstInteraction);
+            document.removeEventListener('touchstart', unlockOnFirstInteraction);
+            document.removeEventListener('pointerdown', unlockOnFirstInteraction);
+            document.removeEventListener('keydown', unlockOnFirstInteraction);
+        }
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(function () {
+                updateMusicUI(true, false);
+            }).catch(function () {
+                updateMusicUI(false, true);
+                document.addEventListener('click', unlockOnFirstInteraction, { passive: true });
+                document.addEventListener('touchstart', unlockOnFirstInteraction, { passive: true });
+                document.addEventListener('pointerdown', unlockOnFirstInteraction, { passive: true });
+                document.addEventListener('keydown', unlockOnFirstInteraction, { passive: true });
+            });
+        } else {
+            updateMusicUI(!audio.paused, audio.paused);
+        }
+    }
+
+    function toggleBackgroundMusic() {
+        const audio = document.getElementById('bg-music');
+        if (!audio) return;
+
+        if (audio.paused) {
+            try { sessionStorage.removeItem('dua_bg_music_paused'); } catch (e) { /* ignore */ }
+            const p = audio.play();
+            if (p && typeof p.then === 'function') {
+                p.then(function () {
+                    updateMusicUI(true, false);
+                }).catch(function () {
+                    updateMusicUI(false, true);
+                });
+            } else {
+                updateMusicUI(true, false);
+            }
+        } else {
+            audio.pause();
+            try { sessionStorage.setItem('dua_bg_music_paused', '1'); } catch (e) { /* ignore */ }
+            updateMusicUI(false, false);
+        }
+    }
+
     // Toast Notifications
     function showToast(msg, type) {
         const container = document.getElementById('toast-container');
@@ -955,7 +1064,8 @@
         openProductModal: openProductModal,
         closeProductModal: closeProductModal,
         changeModalQty: changeModalQty,
-        addModalProductToCart: addModalProductToCart
+        addModalProductToCart: addModalProductToCart,
+        toggleBackgroundMusic: toggleBackgroundMusic
     };
 
     document.addEventListener('DOMContentLoaded', init);

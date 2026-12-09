@@ -989,6 +989,15 @@
     <div id="toast-container"
         class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm"></div>
 
+    <!-- Background Music Player & Floating Toggle -->
+    <audio id="bg-music" src="background.mp3" autoplay loop preload="auto" playsinline></audio>
+    <button type="button" id="bg-music-toggle" onclick="window.DUAApp.toggleBackgroundMusic()"
+        aria-label="Toggle background music"
+        class="fixed bottom-20 md:bottom-6 left-4 sm:left-6 z-30 flex items-center gap-2 bg-[#1C1917]/95 hover:bg-[#B91C1C] text-white px-3.5 py-2.5 rounded-full shadow-lg border border-stone-700 text-xs font-bold backdrop-blur-sm transition-all active:scale-95">
+        <span id="bg-music-icon" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span id="bg-music-label">Music</span>
+    </button>
+
     <!-- Centralized Catalog, Storefront App & Live Visitor Tracking -->
     <script src="products-data.js"></script>
     <script src="app.js"></script>
