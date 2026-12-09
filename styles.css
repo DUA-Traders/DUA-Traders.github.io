@@ -1,0 +1,115 @@
+/* DUA Traders — Modern Wholesale & Food Distribution Stylesheet */
+
+:root {
+    --dua-red: #B91C1C;
+    --dua-red-dark: #991B1B;
+    --dua-red-soft: #FEF2F2;
+    --dua-cream: #FAF7F2;
+    --dua-cream-alt: #F3ECE1;
+    --dua-charcoal: #1C1917;
+    --dua-charcoal-soft: #292524;
+    --dua-border: #E7E2D8;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--dua-cream);
+    color: var(--dua-charcoal);
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F3ECE1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #C7BFB3;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8C8377;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Mobile bottom safe area */
+.pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0.5rem));
+}
+
+/* Product card image backdrop */
+.card-img-stage {
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 55%, #F8F5EE 100%);
+}
+
+/* Subtle modal / badge animations */
+@keyframes modalPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.animate-modal-pop {
+    animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes badgePulseShort {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+.animate-badge-pop {
+    animation: badgePulseShort 0.28s ease-in-out;
+}
+
+/* Line-clamp fallbacks */
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Focus visibility for keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #B91C1C;
+    outline-offset: 2px;
+}
